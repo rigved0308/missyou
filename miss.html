@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Our Soft Love Movie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<style>
+:root{
+  --bg:#17091f;
+  --bg2:#2a103e;
+  --accent:#ff9acb;
+  --accent2:#ffb3ec;
+  --lav:#c9b5ff;
+  --text:#fff7ff;
+  --muted:#e0d1f2;
+  --frame:#201030;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at top,#3c1f65 0,#17091f 45%,#08020e 85%),
+    radial-gradient(circle at bottom,#ff9acb20 0,transparent 60%);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* BACKGROUND PARTICLES */
+#particles{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(255,255,255,.25) 0,transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(255,154,200,.28) 0,transparent 50%);
+  mix-blend-mode:screen;
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:fixed;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.7;
+  animation:floatHeart 14s linear infinite;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(100vh) translateX(0) scale(.4);opacity:0;}
+  10%{opacity:.8;}
+  100%{transform:translateY(-20vh) translateX(40px) scale(1);opacity:0;}
+}
+
+/* PAGE STRUCTURE */
+main{scroll-snap-type:y mandatory;}
+.scene{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:5rem 1.4rem;
+  position:relative;
+  scroll-snap-align:start;
+}
+.frame{
+  width:100%;
+  max-width:1040px;
+  background:radial-gradient(circle at top left,#3c204e,#20102e 45%,#120817 90%);
+  border-radius:32px;
+  box-shadow:0 32px 80px rgba(0,0,0,.85);
+  padding:2.4rem 2.1rem;
+  position:relative;
+  overflow:hidden;
+}
+.frame::before{
+  content:"";
+  position:absolute;inset:-35%;
+  background:
+    radial-gradient(circle at 0 0,rgba(255,154,200,.25) 0,transparent 55%),
+    radial-gradient(circle at 100% 100%,rgba(201,181,255,.32) 0,transparent 55%);
+  opacity:.7;
+  pointer-events:none;
+}
+
+/* FRAME TOP LABEL */
+.tag{
+  font-size:.72rem;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--lav);
+}
+.title{
+  margin-top:.45rem;
+  font-size:clamp(2rem,4.2vw,2.9rem);
+  letter-spacing:-.07em;
+}
+.title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.subtitle{
+  margin-top:.7rem;
+  font-size:1.02rem;
+  color:var(--muted);
+}
+
+/* title letters */
+.title-letter{
+  opacity:0;
+  transform:translateY(12px);
+  display:inline-block;
+  transition:opacity .35s ease,transform .35s ease;
+}
+.title-letter.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LAYOUTS */
+.two-col{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:2rem;
+  margin-top:1.6rem;
+}
+@media(max-width:880px){
+  .two-col{grid-template-columns:1fr;}
+}
+
+/* HERO BUBBLE */
+.hero-orbit{
+  position:relative;
+  width:210px;height:210px;
+  margin:0 auto;
+}
+.hero-orbit::before{
+  content:"";
+  position:absolute;inset:4px;
+  border-radius:50%;
+  border:2px dashed rgba(255,255,255,.45);
+  animation:orbit 18s linear infinite;
+}
+@keyframes orbit{to{transform:rotate(360deg);}}
+.hero-core{
+  position:absolute;inset:22px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 20%,#ffe4f4,#ff9acb);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.4rem;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+.hero-note{
+  margin-top:1rem;
+  font-size:.9rem;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* PARAGRAPHS */
+p{font-size:.98rem;line-height:1.9;color:var(--muted);}
+
+/* MONTH TIMELINE (SCENE 2) */
+.month-timeline{
+  margin-top:1.4rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem;
+}
+.month-pill{
+  position:relative;
+  padding:.45rem .9rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--lav);
+  cursor:pointer;
+  overflow:hidden;
+}
+.month-pill span.spark{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 10% 0,rgba(255,255,255,.6) 0,transparent 55%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s;
+}
+.month-pill:hover span.spark,
+.month-pill.active span.spark{
+  opacity:.5;
+}
+.month-pill.active{
+  background:linear-gradient(135deg,#ff9acb33,#ffb3ec55);
+  border-color:#ffb3ec;
+}
+.month-detail{
+  margin-top:.9rem;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+/* STORY CARDS (SCENE 2) */
+.story-list{
+  margin-top:1.5rem;
+  display:grid;
+  gap:1.1rem;
+}
+.story-card{
+  background:radial-gradient(circle at top left,rgba(111,78,168,.85),rgba(18,10,35,.96));
+  border-radius:26px;
+  padding:1.2rem 1.3rem 1.3rem;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 45px rgba(0,0,0,.7);
+}
+.story-date{
+  font-size:.75rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--lav);
+  margin-bottom:.35rem;
+}
+.story-title{
+  font-size:1.05rem;
+  margin-bottom:.4rem;
+  color:var(--accent2);
+}
+
+/* THREE REASONS */
+.reasons{
+  margin-top:1.3rem;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem;
+}
+@media(max-width:880px){
+  .reasons{grid-template-columns:1fr;}
+}
+.reason{
+  background:rgba(13,8,33,.95);
+  border-radius:18px;
+  padding:1.1rem 1.15rem;
+  border:1px solid rgba(255,255,255,.14);
+  font-size:.93rem;
+  color:var(--muted);
+}
+.reason-label{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--lav);
+  margin-bottom:.35rem;
+}
+
+/* LOVE METER */
+.meter-shell{
+  background:rgba(13,7,33,.9);
+  border-radius:20px;
+  padding:1.4rem 1.3rem;
+  border:1px solid rgba(255,255,255,.16);
+}
+.meter-bar{
+  margin-top:.7rem;
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.meter-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffd6f3,#ff9acb,#ffb3ec);
+  box-shadow:0 0 22px rgba(255,154,200,.8);
+  transform-origin:left;
+  transition:width 1.1s ease-out;
+}
+.meter-labels{
+  display:flex;
+  justify-content:space-between;
+  font-size:.8rem;
+  color:var(--muted);
+  margin-top:.3rem;
+}
+
+/* BUTTON + RIPPLE */
+.btn{
+  border:none;
+  border-radius:999px;
+  padding:.8rem 1.8rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#2a0f2f;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  cursor:pointer;
+  margin-top:1.2rem;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 14px 40px rgba(255,154,200,.65);
+}
+.btn span.ripple{
+  position:absolute;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.7);
+  animation:ripple .6s ease-out;
+}
+@keyframes ripple{
+  from{width:0;height:0;opacity:.75;}
+  to{width:340px;height:340px;opacity:0;}
+}
+
+/* LETTER CARD */
+.letter-card{
+  background:radial-gradient(circle at top,#fdf5f9,#f4e7ff);
+  border-radius:22px;
+  padding:1.6rem 1.5rem;
+  color:#3c2334;
+  box-shadow:0 22px 55px rgba(0,0,0,.45);
+  border:1px solid #f6d6f2;
+}
+.letter-head{
+  font-size:1.15rem;
+  margin-bottom:.35rem;
+}
+.letter-meta{
+  font-size:.72rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#a07a8c;
+  margin-bottom:.8rem;
+}
+.letter-body{
+  font-family:Georgia,serif;
+  font-size:1.01rem;
+  line-height:1.9;
+  white-space:pre-wrap;
+}
+
+/* TYPEWRITER */
+.typewriter{
+  border-right:2px solid rgba(255,255,255,.7);
+  white-space:pre-wrap;
+  overflow:hidden;
+}
+
+/* PLAYLIST CHIPS */
+.chips{
+  margin-top:1.2rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+}
+.chip{
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:.4rem .9rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  color:var(--lav);
+}
+
+/* FADE-IN */
+.fade{
+  opacity:0;
+  transform:translateY(50px) scale(.97);
+  transition:opacity .9s cubic-bezier(.19,1,.22,1),
+             transform .9s cubic-bezier(.19,1,.22,1);
+}
+.fade.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* FLIP GALLERY (SCENE 3.5) */
+.flip-grid{
+  margin-top:1.5rem;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1rem;
+}
+@media(max-width:980px){.flip-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.flip-grid{grid-template-columns:1fr;}}
+.flip{
+  perspective:1000px;
+  height:180px;
+}
+.flip-inner{
+  position:relative;
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.19,1,.22,1);
+  cursor:pointer;
+}
+.flip-front,.flip-back{
+  position:absolute;inset:0;
+  border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem 1.1rem;
+  backface-visibility:hidden;
+}
+.flip-front{
+  background:radial-gradient(circle at top,#fdd8f0,#f5e8ff);
+  color:#3a1630;
+  font-size:1.05rem;
+  font-weight:700;
+}
+.flip-back{
+  background:rgba(15,8,32,.96);
+  border:1px solid rgba(255,255,255,.18);
+  color:var(--muted);
+  font-size:.9rem;
+  transform:rotateY(180deg);
+  text-align:center;
+  line-height:1.6;
+}
+.flip-inner.flipped{transform:rotateY(180deg);}
+
+/* MCQ + PROMISES (SCENE 4.5) */
+.mcq-card{
+  margin-top:1.4rem;
+  background:rgba(15,8,34,.96);
+  border-radius:22px;
+  padding:1.5rem 1.4rem;
+  border:1px solid rgba(255,255,255,.18);
+}
+.mcq-q{
+  font-size:1rem;
+  margin-bottom:.7rem;
+  color:var(--accent);
+}
+.mcq-option{
+  margin-top:.5rem;
+  padding:.7rem .8rem;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.16);
+  font-size:.92rem;
+  color:var(--muted);
+  cursor:pointer;
+  background:rgba(255,255,255,.02);
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.mcq-option:hover{
+  background:rgba(255,255,255,.08);
+  transform:translateY(-1px);
+}
+.mcq-option.active{
+  background:linear-gradient(135deg,#ff9acb33,#ffb3ec33);
+  border-color:#ffb3ec;
+}
+.mcq-answer{
+  margin-top:.9rem;
+  font-size:.9rem;
+  color:var(--muted);
+}
+.promise-strip{
+  margin-top:1.5rem;
+  padding-top:1.1rem;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.promise-pills{
+  display:flex;
+  gap:.6rem;
+  overflow-x:auto;
+  padding-bottom:.5rem;
+}
+.promise-pill{
+  flex:0 0 auto;
+  padding:.4rem .9rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  font-size:.78rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--lav);
+  cursor:pointer;
+  white-space:nowrap;
+}
+.promise-pill.active{
+  background:linear-gradient(135deg,#ff9acb33,#ffb3ec55);
+  border-color:#ffb3ec;
+}
+.promise-text{
+  margin-top:.6rem;
+  font-size:.9rem;
+  color:var(--muted);
+  min-height:2.6rem;
+}
+.password-note{
+  font-size:.82rem;
+  color:var(--muted);
+  margin-top:.4rem;
+}
+
+/* BONUS AFTER PASSWORD */
+.bonus{
+  margin-top:1.1rem;
+  padding:1rem 1rem;
+  border-radius:18px;
+  background:rgba(255,255,255,.05);
+  border:1px dashed rgba(255,255,255,.4);
+  font-size:.9rem;
+  color:var(--muted);
+  display:none;
+}
+
+/* MOVIE SCENE SELECTOR (SCENE 5.5) */
+.scene-picker{
+  margin-top:1.5rem;
+  background:rgba(15,8,35,.96);
+  border-radius:22px;
+  padding:1.4rem 1.4rem 1.6rem;
+  border:1px solid rgba(255,255,255,.18);
+}
+.scene-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+}
+.scene-btn{
+  flex:0 0 auto;
+  padding:.45rem .9rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.26);
+  font-size:.8rem;
+  color:var(--lav);
+  background:rgba(255,255,255,.02);
+  cursor:pointer;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:background .2s,border-color .2s,transform .15s;
+  white-space:nowrap;
+}
+.scene-btn:hover{
+  background:rgba(255,255,255,.08);
+  transform:translateY(-1px);
+}
+.scene-btn.active{
+  background:linear-gradient(135deg,#ff9acb33,#ffb3ec55);
+  border-color:#ffb3ec;
+}
+.scene-text{
+  margin-top:1rem;
+  font-size:.95rem;
+  color:var(--muted);
+  min-height:4.5rem;
+  line-height:1.9;
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<main>
+
+<!-- SCENE 1 – INTRO -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="two-col">
+      <div>
+        <div class="tag">OUR SOFT LOVE MOVIE · OPENING SCENE</div>
+        <h1 class="title" id="mainTitle">
+          <span id="mainTitleInner">For my vampu, who turned my life into something gentle and bright.</span>
+        </h1>
+        <p class="subtitle">
+          This page is not just words on a screen. It’s a slow, dreamy walk through the months we’ve
+          shared so far—December when it started, and then January, February, March and April—each
+          month adding new memories, new softness, and new reasons I fall in love with you.
+        </p>
+        <button class="btn" onclick="document.getElementById('scene2').scrollIntoView({behavior:'smooth'})">
+          start our story
+        </button>
+      </div>
+      <div>
+        <div class="hero-orbit">
+          <div class="hero-core">💜</div>
+        </div>
+        <p class="hero-note">
+          Somewhere between our first hello and our first “goodnight baby”, my heart quietly decided:
+          <br><b>“This is my home now.”</b>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 2 – FIRST MEET + YES + MONTHS -->
+<section class="scene" id="scene2">
+  <div class="frame fade">
+    <div class="tag">SCENE TWO</div>
+    <h2 class="title">When I first saw you, the room went soft.</h2>
+    <p class="subtitle">
+      19–21 December looked ordinary from outside, but from inside my chest it felt like the whole
+      universe had shifted its focus and quietly zoomed in on you.
+    </p>
+
+    <div class="story-list">
+      <div class="story-card">
+        <div class="story-date">19–21 DEC · FIRST MEET</div>
+        <div class="story-title">The calm after you</div>
+        <p>
+          We were just two people sharing a space. And still, the way you laughed, the way your eyes
+          held mine a little too long, the way conversation flowed even where there should have been
+          awkward pauses—it all felt like the universe softly tapping my shoulder and saying,
+          “Pay attention here.” I went home that day feeling strangely peaceful, because every noisy
+          thought was suddenly wrapped around one simple feeling: <b>you feel like ease.</b>
+        </p>
+      </div>
+
+      <div class="story-card">
+        <div class="story-date">22 DEC · THE YES</div>
+        <div class="story-title">Before you / after you</div>
+        <p>
+          When I asked, “Will you be mine?”, my heart wasn’t calm, my hands weren’t steady, but my
+          soul had already decided. Your “yes” didn’t sound like just a word; it sounded like the
+          moment a movie finally reveals its main character. From that frame on, my life split into
+          two timelines: the part where I didn’t know the softness of your love, and the part where
+          I get to fall asleep knowing you chose me.
+        </p>
+      </div>
+    </div>
+
+    <div class="month-timeline" id="monthTimeline">
+      <div class="month-pill" data-month="dec">DEC<span class="spark"></span></div>
+      <div class="month-pill" data-month="jan">JAN<span class="spark"></span></div>
+      <div class="month-pill" data-month="feb">FEB<span class="spark"></span></div>
+      <div class="month-pill" data-month="mar">MAR<span class="spark"></span></div>
+      <div class="month-pill" data-month="apr">APR<span class="spark"></span></div>
+    </div>
+    <div class="month-detail" id="monthDetail">
+      Hover or tap on a month to see what that chapter means to me.
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3 – HER EFFORTS -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">SCENE THREE</div>
+    <h2 class="title">The quiet work you do to keep my heart happy.</h2>
+    <p class="subtitle">
+      Not the grand gestures—though those are beautiful—but the gentle, everyday ways you keep
+      choosing us, even when the world is pulling you in a thousand directions.
+    </p>
+
+    <div class="reasons">
+      <div class="reason">
+        <div class="reason-label">REASON 01</div>
+        You check on me when you’re exhausted, listen when your brain is noisy, and still find tiny
+        pockets of time to say “I love you” like you’re saying it for the first time.  
+        Your effort is the soft background music of my days.
+      </div>
+      <div class="reason">
+        <div class="reason-label">REASON 02</div>
+        You remember the way I like my coffee, how I overthink, the jokes that always make me laugh.
+        You use that knowledge not as a weapon but as a way to make life easier and lighter for me.
+        That’s a love language people underestimate.
+      </div>
+      <div class="reason">
+        <div class="reason-label">REASON 03</div>
+        Even on days when you feel empty, you somehow keep a little corner of your heart lit just
+        for us. That corner has become my safe place—the one I go back to whenever everything else
+        feels too loud or too heavy.
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip">soft caregiver</div>
+      <div class="chip">my gentle chaos</div>
+      <div class="chip">forever favourite human</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3.5 – HOW I SEE YOU (FLIP CARDS) -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">SCENE THREE·AND A HALF</div>
+    <h2 class="title">This is how <span>I see you</span> when I look at you.</h2>
+    <p class="subtitle">
+      Not just as “my girlfriend”, but as a whole universe of warmth, strength, softness, and light.
+    </p>
+
+    <div class="flip-grid" id="flipGrid">
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="flip-front">Safe</div>
+          <div class="flip-back">You are the person my thoughts run to when everything feels too loud, because your presence switches my anxiety into peace.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="flip-front">Soft</div>
+          <div class="flip-back">You cry, overthink, get tired—and still love with a softness that never fails to reach me, even on the hardest days.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="flip-front">Brave</div>
+          <div class="flip-back">You wake up and try again, even when life has given you every excuse to give up. That quiet courage makes me proud of you every day.</div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="flip-front">Home</div>
+          <div class="flip-back">You turned random places—rooms, calls, texts—into home for me. Anywhere you are, I feel like I belong.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4 – HOW YOU CHANGED ME + LOVE METER -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="two-col">
+      <div>
+        <div class="tag">SCENE FOUR</div>
+        <h2 class="title">You didn’t just enter my life, you rewrote it.</h2>
+        <p class="subtitle">
+          Before you, I treated myself like a side character. After you, I finally started believing
+          that I was worthy of being loved like a main lead.
+        </p>
+
+        <p style="margin-top:1rem;">
+          You made me look at myself with kinder eyes. You held my overthinking, my insecurities,
+          my “I am too much” moments and turned them into, “You are still worthy.” Because of you,
+          I’ve started understanding my own heart—its fears, its patterns, its needs—and instead of
+          judging it, I’m learning how to hold it gently, the way you hold me.
+        </p>
+        <p style="margin-top:.9rem;">
+          You taught me to love myself in the same way you love me: patiently, softly, proudly.
+          And somewhere along the way, you proved something I never fully believed before:
+          <b>I can be loved deeply, without conditions, and without pretending.</b>
+        </p>
+      </div>
+
+      <div class="meter-shell">
+        <div style="font-size:.9rem;color:var(--muted);">
+          If my feelings were a progress bar, this is what they’d look like whenever I think of you.
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-labels">
+          <span>just a crush</span>
+          <span>hopelessly, softly in love 💜</span>
+        </div>
+        <button class="btn" id="meterBtn" style="margin-top:1rem;padding:.7rem 1.4rem;">
+          fill with my love
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4.5 – MCQ + PROMISES + PASSWORD -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">SCENE FOUR·AND A HALF</div>
+    <h2 class="title">A little game, locked with our word.</h2>
+    <p class="subtitle">
+      First, whisper our tiny password into this page. Then choose any option below and read what
+      my heart really wants to say.
+    </p>
+
+    <div class="mcq-card">
+      <div style="font-size:.88rem;color:var(--muted);margin-bottom:.5rem;">
+        Password hint: it’s your favourite nickname. (All small letters.)
+      </div>
+      <div class="pass-wrap">
+        <input id="passwordInput" placeholder="Type the password here" />
+        <button class="btn" id="passwordBtn" style="padding:.6rem 1.2rem;font-size:.75rem;">
+          unlock
+        </button>
+      </div>
+      <div class="password-note" id="passwordStatus">
+        This section opens only for the girl my heart calls “vampu”.
+      </div>
+
+      <div class="mcq-q" style="margin-top:1.1rem;">What do I love the most about you?</div>
+      <div class="mcq-option" data-answer="Your smile when you try to hide that you’re happy, but your eyes give you away every single time.">
+        A) Your smile when you’re pretending not to smile.
+      </div>
+      <div class="mcq-option" data-answer="The way you care for everyone—me, your people, even strangers—even on days when no one is really caring for you.">
+        B) The way you care, even when you’re tired.
+      </div>
+      <div class="mcq-option" data-answer="How you make me feel like I am allowed to exist exactly as I am and still be loved so deeply it scares me in the best way.">
+        C) How you make me like myself more.
+      </div>
+      <div class="mcq-answer" id="mcqAnswer">
+        Type the password and then tap any option to see the real answer.
+      </div>
+
+      <div class="promise-strip">
+        <div style="font-size:.88rem;color:var(--muted);margin-bottom:.4rem;">
+          Tiny promises from me to you:
+        </div>
+        <div class="promise-pills" id="promisePills">
+          <div class="promise-pill" data-p="I promise to listen, not just to reply, but to truly understand what your heart is trying to say.">listen first</div>
+          <div class="promise-pill" data-p="I promise to apologise when I’m wrong, and to choose “us” over my ego every single time.">keep my ego small</div>
+          <div class="promise-pill" data-p="I promise to be gentle with your feelings, even when mine are loud, because your heart is my favourite place.">be gentle</div>
+          <div class="promise-pill" data-p="I promise to keep choosing you—on good days, on heavy days, and on all the “nothing special” days in between.">choose you daily</div>
+        </div>
+        <div class="promise-text" id="promiseText">
+          Tap a promise to see the words behind it.
+        </div>
+      </div>
+
+      <div class="bonus" id="bonusContent">
+        BONUS SCENE: If you’re reading this, it means you remembered “vampu” and unlocked this part.
+        That alone tells me how much this love matters to you. Thank you for choosing me so loudly
+        in your heart, even on days when you can’t say it out loud. I’m keeping this soft, secret
+        paragraph just for us.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 5 – LETTER WITH TYPEWRITER -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">SCENE FIVE</div>
+    <h2 class="title">A letter my heart wrote for you.</h2>
+    <p class="subtitle">
+      Read this slowly, like we are sitting on the floor, your head on my shoulder, and the world
+      has agreed to be quiet for a little while.
+    </p>
+
+    <div class="letter-card" style="margin-top:1.6rem;">
+      <div class="letter-head">My dearest vampu,</div>
+      <div class="letter-meta">WRITTEN WITH EVERY SOFT PART OF ME · APRIL 2026</div>
+      <div class="letter-body typewriter" id="letterText">
+Sometimes I try to remember my life before you, and all I see is a blur of days I was just trying to survive. Then I think of you—your sleepy voice, your “baby”, your random calls, your stubborn way of caring—and suddenly everything is softer, warmer, and finally worth staying awake for.
+
+I see the weight you carry. The exams, the expectations, the family worries, the overthinking at 2 AM. You have a hundred reasons to shut down, but somehow you still keep a quiet, glowing space in your heart just for us. In that space, you ask, “Are you okay?” and you mean it. You choose me on days when choosing anything at all is hard. That choice is a gift I will never get over.
+
+Because of you, I don’t look at myself like a problem anymore. You stepped into my mess, into my doubts, into my “am I enough?” and you didn’t flinch. You stayed. You held me like I was something delicate and precious, not something broken. You taught me that I can be loved in my softest, most unfiltered form—and that I don’t have to earn it by being perfect.
+
+I promise to keep learning how to love you better. To listen when you’re loud and when you go quiet. To hold your hand through every tired evening and every new beginning. To remind you, again and again, that you are not a burden or a task—you are the safest, sweetest part of my world.
+
+Until distance becomes just another story we tell and not our reality, I’m saving forehead kisses, cheek kisses, nose kisses, and long, lingering hugs for you. Every time my heart beats a little faster at the thought of you, I count it as another “I love you” that’s on its way.
+
+Always yours,
+your boye who finally knows he can be loved.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 5.5 – IF YOU WERE A MOVIE SCENE -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">SCENE FIVE·AND A HALF</div>
+    <h2 class="title">If you were a <span>movie scene</span>, this is how I’d love you.</h2>
+    <p class="subtitle">
+      Choose one moment and let me tell you how I imagine us there, in that soft little universe
+      where it’s just you, me, and time moving slowly.
+    </p>
+
+    <div class="scene-picker">
+      <div class="scene-buttons" id="movieSceneButtons">
+        <button class="scene-btn" data-scene="rain">
+          rainy balcony scene
+        </button>
+        <button class="scene-btn" data-scene="drive">
+          late‑night drive scene
+        </button>
+        <button class="scene-btn" data-scene="sunday">
+          lazy sunday morning scene
+        </button>
+        <button class="scene-btn" data-scene="airport">
+          airport reunion scene
+        </button>
+      </div>
+      <div class="scene-text" id="movieSceneText">
+        Pick a scene and I’ll tell you exactly how I’d hold you there.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 6 – FUTURE & CREDITS -->
+<section class="scene">
+  <div class="frame fade">
+    <div class="tag">FINAL SCENE</div>
+    <h2 class="title">All the scenes we haven’t filmed yet.</h2>
+    <p class="subtitle">
+      I don’t know the exact script of our future, but I know the constant:
+      <b>you.</b> Morning light on your face, late‑night overthinking with your hand in mine,
+      and countless ordinary days made special just because you’re there.
+    </p>
+
+    <p style="margin-top:1rem;">
+      I want more soft mornings where your hair is messy and you still look like my favourite
+      person. More late nights where we talk about everything and nothing until our eyes are
+      heavy but our hearts feel light. More random, imperfect days where nothing dramatic
+      happens, yet I go to bed thinking, “I’m so lucky I get to love her in this lifetime.”
+    </p>
+
+    <p style="margin-top:1rem;">
+      If this were a movie, the screen would fade to black here, but our story wouldn’t end.
+      It would just cut to the next scene: two people who choose each other again and again,
+      quietly, consistently, lovingly—no matter how many plot twists come our way.
+    </p>
+
+    <div class="chips">
+      <div class="chip">to be continued</div>
+      <div class="chip">same us, new scenes</div>
+      <div class="chip">end credits: you & me</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<audio id="unlockSound">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<script>
+/* animated main title letters */
+const mainTitleInner = document.getElementById('mainTitleInner');
+if(mainTitleInner){
+  const text = mainTitleInner.textContent;
+  mainTitleInner.textContent = '';
+  const frag = document.createDocumentFragment();
+  [...text].forEach((ch,i)=>{
+    const span = document.createElement('span');
+    span.textContent = ch;
+    span.className = 'title-letter';
+    span.style.transitionDelay = (i*35)+'ms';
+    frag.appendChild(span);
+  });
+  mainTitleInner.appendChild(frag);
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('.title-letter').forEach(s=>{
+      requestAnimationFrame(()=>s.classList.add('show'));
+    });
+  });
+}
+
+/* fade in on scroll */
+const scenes=document.querySelectorAll('.frame');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.25});
+scenes.forEach(s=>io.observe(s));
+
+/* floating heart particles */
+const colors=['#ff9acb','#ffb3ec','#ffe1f5'];
+for(let i=0;i<16;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='💗';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=(Math.random()*10)+'s';
+  h.style.color=colors[i%colors.length];
+  document.body.appendChild(h);
+}
+
+/* button ripple */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.btn');
+  if(!btn)return;
+  const rect=btn.getBoundingClientRect();
+  const span=document.createElement('span');
+  span.className='ripple';
+  span.style.left=(e.clientX-rect.left)+'px';
+  span.style.top=(e.clientY-rect.top)+'px';
+  btn.appendChild(span);
+  setTimeout(()=>span.remove(),600);
+});
+
+/* MONTH TIMELINE INTERACTION */
+const monthDetail=document.getElementById('monthDetail');
+const monthCopy={
+  dec:"December: the month the story started—first glances, first laughs, the first time my heart whispered, “I hope she stays.”",
+  jan:"January: learning each other slowly, carrying your thoughts into my exams and my random days, realising this isn’t a phase.",
+  feb:"February: the cliché love month, but you made it feel quiet and real—less about gifts, more about late‑night talks and soft confessions.",
+  mar:"March: the live‑in, the real‑life test where we saw each other tired, moody, unfiltered—and still chose to hold on tighter.",
+  apr:"April: us settling into a rhythm, still figuring things out, but more certain than ever that this is the story I want to keep writing."
+};
+document.querySelectorAll('.month-pill').forEach(pill=>{
+  pill.addEventListener('mouseenter',()=>setMonth(pill));
+  pill.addEventListener('click',()=>setMonth(pill));
+});
+function setMonth(pill){
+  document.querySelectorAll('.month-pill').forEach(p=>p.classList.remove('active'));
+  pill.classList.add('active');
+  const key=pill.dataset.month;
+  monthDetail.textContent=monthCopy[key];
+}
+
+/* love meter */
+const meterFill=document.getElementById('meterFill');
+const meterBtn=document.getElementById('meterBtn');
+if(meterBtn){
+  meterBtn.addEventListener('click',()=>{
+    meterFill.style.width='0%';
+    void meterFill.offsetWidth;
+    meterFill.style.width='98%';
+  });
+}
+
+/* typewriter for letter */
+const letterEl=document.getElementById('letterText');
+const fullText=letterEl.textContent;
+letterEl.textContent='';
+let idx=0;
+function typeLetter(){
+  const speed=18;
+  const timer=setInterval(()=>{
+    if(idx>=fullText.length){clearInterval(timer);return;}
+    letterEl.textContent+=fullText[idx];
+    idx++;
+  },speed);
+}
+const letterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      typeLetter();
+      letterObserver.unobserve(letterEl);
+    }
+  });
+},{threshold:0.4});
+letterObserver.observe(letterEl);
+
+/* FLIP CARDS */
+document.querySelectorAll('.flip-inner').forEach(card=>{
+  card.addEventListener('click',()=>card.classList.toggle('flipped'));
+});
+
+/* PASSWORD + MCQ + BONUS + SOUND */
+let passwordUnlocked=false;
+const pwdInput=document.getElementById('passwordInput');
+const pwdBtn=document.getElementById('passwordBtn');
+const pwdStatus=document.getElementById('passwordStatus');
+const mcqOptions=document.querySelectorAll('.mcq-option');
+const mcqAnswer=document.getElementById('mcqAnswer');
+const bonus=document.getElementById('bonusContent');
+const unlockSound=document.getElementById('unlockSound');
+
+pwdBtn.addEventListener('click',()=>{
+  const val=(pwdInput.value||'').trim().toLowerCase();
+  if(val==='vampu'){
+    passwordUnlocked=true;
+    pwdStatus.textContent="Unlocked. Only you know this word the way my heart does. 💜";
+    bonus.style.display='block';
+    if(unlockSound && unlockSound.play){
+      unlockSound.currentTime=0;
+      unlockSound.play().catch(()=>{});
+    }
+  }else{
+    passwordUnlocked=false;
+    bonus.style.display='none';
+    pwdStatus.textContent="That’s not it, love. Try the way I always call you: vampu.";
+  }
+});
+
+mcqOptions.forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    if(!passwordUnlocked){
+      mcqAnswer.textContent="First unlock this scene with our word “vampu”, then tap again.";
+      return;
+    }
+    mcqOptions.forEach(o=>o.classList.remove('active'));
+    opt.classList.add('active');
+    mcqAnswer.textContent=opt.dataset.answer+" And somehow, you do all of this just by being you.";
+  });
+});
+
+/* PROMISE SLIDER */
+const promisePills=document.querySelectorAll('.promise-pill');
+const promiseText=document.getElementById('promiseText');
+promisePills.forEach(p=>{
+  p.addEventListener('click',()=>{
+    promisePills.forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    promiseText.textContent=p.dataset.p;
+  });
+});
+
+/* MOVIE SCENE SELECTOR */
+const sceneButtons = document.querySelectorAll('.scene-btn');
+const sceneText    = document.getElementById('movieSceneText');
+
+const sceneCopy = {
+  rain: "We’re on a small balcony, the city blurred behind the rain. You’re in my hoodie, hair a little messy, hands wrapped around a warm mug. I stand behind you, arms around your waist, chin on your shoulder. We don’t say much—we just listen to the rain and your heartbeat, and I kiss that soft spot near your neck every time thunder pretends to scare you.",
+  drive: "It’s past midnight. The world outside the windows is dark, with occasional streetlights streaking by like shooting stars. One of our songs is playing low. Your hand is in mine on the gear, your feet on the dashboard or curled on the seat. Every red light is an excuse for me to turn, kiss your knuckles, and tell you that there is no destination I care about more than sitting next to you.",
+  sunday: "Sunlight is leaking through the curtains, painting your face in warm gold. We’re tangled in the blankets, phones somewhere far away. Your hair is wild, your eyes are half‑closed, and you’re trying to convince me to stay five more minutes—which always turns into an hour. We talk about nothing, laugh about everything, and in that quiet mess I realise: this is my favourite version of happiness.",
+  airport: "Crowds, announcements, suitcases everywhere—but I only see you. You spot me, your tired eyes suddenly bright. I drop everything and walk faster, then run, then finally you’re in my arms and the rest of the airport disappears. I hold you too tightly, kiss your forehead, your cheeks, your nose, your lips, like I’m trying to make up for every kilometre that ever separated us. In that hug, distance finally loses."
+};
+
+sceneButtons.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    sceneButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const key = btn.dataset.scene;
+    sceneText.textContent = sceneCopy[key];
+  });
+});
+</script>
+</body>
+</html>
